@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Availability Checker</title>
+    <style>
+        body {
+    background-image: url('image/Swakopmund Experience (12).jpg');
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 20px;
+}
+
+.container {
+    background-color: #f0f0f0;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+
+.input-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-section input[type="text"],
+.input-section input[type="date"] {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.input-section button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #c07719ff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.input-section button:hover {
+    background-color: #856100ff;
+}
+
+.results-section {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.results-section p {
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+}
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const unitNameInput = document.getElementById('unitName');
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+    const checkAvailabilityButton = document.getElementById('checkAvailability');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const errorMessage = document.getElementById('errorMessage');
+    const unitDetails = document.getElementById('unitDetails');
+    const displayUnitName = document.getElementById('displayUnitName');
+    const displayRate = document.getElementById('displayRate');
+    const displayAvailability = document.getElementById('displayAvailability');
+    const displayDateRange = document.getElementById('displayDateRange');
+
+    checkAvailabilityButton.addEventListener('click', async () => {
+        const unitName = unitNameInput.value.trim();
+        const startDate = startDateInput.value;
+        const endDate = endDateInput.value;
+
+        // Basic input validation
+        if (!unitName || !startDate || !endDate) {
+            errorMessage.textContent = 'Please fill in all fields.';
+            errorMessage.classList.remove('hidden');
+            unitDetails.classList.add('hidden');
+            return;
+        }
+
+        loadingIndicator.classList.remove('hidden');
+        errorMessage.classList.add('hidden');
+        unitDetails.classList.add('hidden');
+
+        try {
+            // Replace with your actual API endpoint
+            const apiUrl = 'YOUR_API_ENDPOINT_HERE'; 
+            const response = await fetch(apiUrl, {
+                method: 'POST', // Or 'GET' depending on your API
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ unitName, startDate, endDate }),
+            });
+
+            if (!response.ok) {
+                throw new Error(API, error, {responsestatusText});
+            }
+
+            const data = await response.json();
+            
+            displayUnitName.textContent = data.unitName;
+            displayRate.textContent = data.rate;
+            displayAvailability.textContent = data.available ? 'Available' : 'Not Available';
+            displayDateRange.textContent = data.dateRange;
+
+            unitDetails.classList.remove('hidden');
+
+        } catch (error) {
+            errorMessage.textContent = Error ;checking; availability: {error.message};
+            errorMessage.classList.remove('hidden');
+        } finally {
+            loadingIndicator.classList.add('hidden');
+        }
+    });
+});
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Unit Availability Checker</h1>
+        <div class="input-section">
+            <label for="unitName">Unit Name:</label>
+            <input type="text" id="unitName" placeholder="e.g., Apartment A101">
+
+            <label for="startDate">Start Date:</label>
+            <input type="date" id="startDate">
+
+            <label for="endDate">End Date:</label>
+            <input type="date" id="endDate">
+
+            <button id="checkAvailability">Check Availability</button>
+        </div>
+
+        <div class="results-section">
+            <h2>Results:</h2>
+            <div id="loadingIndicator" class="hidden">Loading...</div>
+            <div id="errorMessage" class="hidden error"></div>
+            <div id="unitDetails" class="hidden">
+                <p><strong>Unit Name:</strong> <span id="displayUnitName"></span></p>
+                <p><strong>Rate:</strong> <span id="displayRate"></span></p>
+                <p><strong>Availability:</strong> <span id="displayAvailability"></span></p>
+                <p><strong>Date Range:</strong> <span id="displayDateRange"></span></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
